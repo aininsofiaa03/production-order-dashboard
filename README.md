@@ -57,7 +57,7 @@ Vue and Pinia keep the view and state management explicit. Express keeps the API
 
 ## Testing strategy
 
-Vitest unit tests cover calendar-date validation. The backend Vitest/Supertest integration suite exercises the API against a fresh in-memory SQLite database for each test. It covers creation and persistence, invalid names, quantities and dates, status updates, missing orders, filtering and pagination. These tests cover the HTTP contract and database integration without touching local data. The production build verifies that the frontend compiles; browser and accessibility end-to-end tests are useful next steps.
+Vitest unit tests cover calendar-date validation. The backend Vitest/Supertest integration suite exercises the API against a fresh in-memory SQLite database for each test. It covers creation and persistence, invalid names, quantities and dates, status updates, missing orders, filtering and pagination. These tests cover the HTTP contract and database integration without touching local data. Vue Test Utils and jsdom component tests cover invalid sign-in, rendering and starting an order, creating an order, handling an API error, and due-date filtering. The frontend tests mock API responses; they do not replace real-browser end-to-end or accessibility tests. The production build also verifies that the frontend compiles.
 
 ## Scaling and production improvements
 
@@ -141,3 +141,9 @@ This project was created with assistance from OpenAI Codex in the conversation c
 19. **Exact prompt:** "could you generate simple diagram for this part" (with a screenshot of the architecture section).
    **Relevant output:** Codex added a Mermaid diagram showing the browser, Vue and Pinia, Express API, and SQLite database.
    **Use:** Made the README architecture easier to understand.
+
+20. **Exact prompt:** "can you help me do this?:
+
+There are no automated frontend or browser tests."
+   **Relevant output:** Codex added Vue Test Utils and jsdom tests for sign-in error handling, creating and starting orders, creation error handling, and due-date filtering.
+   **Use:** Added frontend component test coverage; real-browser end-to-end tests remain a future improvement.

@@ -1,2 +1,7 @@
 import { defineConfig } from 'vitest/config'
-export default defineConfig({ test: { include: ['server/**/*.test.js'] } })
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  test: { include: ['server/**/*.test.js', 'client/**/*.test.js'] },
+})
