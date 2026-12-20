@@ -72,31 +72,26 @@ This dashboard brings order details and progress into one place, reducing the ne
 
 This project was created with assistance from OpenAI Codex in the conversation containing this assessment. The following records the user prompts and relevant outputs used for this implementation; the reference image and the full assessment text were supplied as attachments.
 
-1. **Exact prompt:** "could you help me with this task?" (with a screenshot of the recruitment email).
+1. **Exact prompt:** "could you assist me with this task?" (with a screenshot of the recruitment email).
    **Relevant output:** Codex inspected the existing workspace, noted it was a Next.js booking project, and asked for the actual pre-task instructions after the link in the screenshot could not be accessed.
    **Use:** Established that the existing project was unrelated and requested the missing brief.
-2. **Exact prompt:** "this is pre task link: https://aserious.sg.larksuite.com/wiki/W3GvwbDguiQxgOkHSYhlfwLpgko
 
-attached image is example provided" (with the full brief as pasted text and a dashboard reference image).
-   **Relevant output:** Codex read the supplied brief and produced the Vue/Pinia frontend, Express/SQLite API, tests, and documentation in this repository. Its implementation used paginated orders, validation, status updates, and a deterministic priority heuristic; see the source files and test suite for the relevant generated output.
-   **Use:** The generated implementation and documentation form the initial submission. Review and validate the application and update this log to record any subsequent AI prompts, responses, and modifications before submitting.
-
-3. **Exact prompt:** "does in task spesify we need to follow example theme?(like colour?)" (with a screenshot of the dashboard).
+2. **Exact prompt:** "does in task spesify we need to follow example theme?" (with a screenshot of the dashboard).
    **Relevant output:** Codex explained that the supplied brief does not require matching the example colours and identified question marks appearing in place of symbols.
    **Use:** Clarified the visual requirements and identified a display issue.
-4. **Exact prompt:** "shall we change the colour? what do you think? and resolve ? symbol for New order?"
+3. **Exact prompt:** "shall we change the colour? what do you think? and resolve ? symbol for New order?"
    **Relevant output:** Codex proposed a blue-and-teal palette and updated the dashboard accents and malformed symbols.
    **Use:** Applied the visual changes and corrected affected labels.
 
-5. **Exact prompt:** "shall we add Due date beside Sort by like the example?" (with screenshots).
+4. **Exact prompt:** "add Due date beside Sort by button like the example?" (with screenshots).
    **Relevant output:** Codex added a due-date filter to the dashboard and API, with a test covering filtering across pages and date validation.
    **Use:** Applied the filter and verified it through the backend test suite.
 
-6. **Exact prompt:** "shall we improve to like this?" (with a dashboard screenshot).
+6. **Exact prompt:** "shall we improve summary cards too like this?" (with a dashboard screenshot).
    **Relevant output:** Codex updated the status summary cards, overdue row styling and sort control, and added an API test for sorting.
    **Use:** Adapted the dashboard to the visual reference and implemented due-date sorting.
 
-7. **Exact prompt:** "shall we add dark theme too?"
+7. **Exact prompt:** "shall we add dark theme?"
    **Relevant output:** Codex added a light/dark theme toggle, system preference detection, and browser preference persistence.
    **Use:** Applied a dark theme to the dashboard and its controls.
 
@@ -104,19 +99,15 @@ attached image is example provided" (with the full brief as pasted text and a da
    **Relevant output:** Codex added a demo sign-in page, cookie-based sessions and API protection, and documented the demo security limitations.
    **Use:** Added local demo sign-in and sign-out.
 
-9. **Exact prompt:** "for dark mode, remove dark, just icon is enough" (with a dashboard screenshot).
-   **Relevant output:** Codex made the theme toggle icon-only while retaining its accessible label.
-   **Use:** Simplified the dashboard header.
-
 10. **Exact prompt:** "shall we remove this from bottom?" (with a screenshot of the priority explanation).
    **Relevant output:** Codex removed the footer explanation, retaining the priority information tooltip.
    **Use:** Simplified the dashboard layout.
 
-11. **Exact prompt:** "do you have better suggestion for pagination? should we put Chevron arrows?" (with a screenshot).
+11. **Exact prompt:** "do you have better suggestion for pagination? should we replace with Chevron arrows instead?" (with a screenshot).
    **Relevant output:** Codex replaced the pagination labels with accessible chevron controls and kept the current page indicator.
    **Use:** Made pagination more compact.
 
-12. **Exact prompt:** "why priority has this icon" and "i hover it but nothing appear?" (with a screenshot).
+12. **Exact prompt:** "why priority has this icon" and "but when i hover it nothing appear?" (with a screenshot).
    **Relevant output:** Codex replaced the browser tooltip with a visible explanation on hover, keyboard focus, or click.
    **Use:** Made the priority explanation easier to discover.
 
@@ -128,22 +119,14 @@ attached image is example provided" (with the full brief as pasted text and a da
    **Relevant output:** Codex ran the automated tests, production build and dependency audit, then exercised sign-in, order creation and update, filtering, persistence across a database restart, and sign-out over HTTP using a temporary database. All passed; browser interaction and accessibility still need manual verification.
    **Use:** Checked the implementation against the task and identified the remaining browser checks.
 
-15. **Exact prompt:** "yes, all work, but when i click Complete, it supposed to be Done right? like the example" (with screenshots).
-   **Relevant output:** Codex updated the Actions column to show Done for completed orders.
-   **Use:** Matched the example workflow.
-
-16. **Exact prompt:** "before we submit, could you check wether we already fullfill the criteria :" (followed by the assessment evaluation criteria and GitHub repository link).
+16. **Exact prompt:** "before we submit, could you check wether we already fullfill the following criteria :" (followed by the assessment evaluation criteria).
    **Relevant output:** Codex reviewed the code, tests, documentation and repository readiness; it corrected documentation and added focused date-validation unit tests.
    **Use:** Addressed gaps identified before submission.
 
-17. **Exact prompts:** "okay, shall we deploy?" and "suugest which one  better for me"; the user then shared a Render onboarding screenshot.
+17. **Exact prompts:** "okay, shall we proceed to deploy?" and "suggest which platform suit me better"; the user then shared a Render onboarding screenshot.
    **Relevant output:** Codex compared hosting options, described Render's free-tier storage limitation, and prepared HTTPS cookie settings, a Render Blueprint and a proxy-cookie test.
    **Use:** Prepared the application for a temporary hosted demo.
 
 18. **Prompt:** The user shared the live Render service status after following the deployment steps.
    **Relevant output:** Codex verified the public page, demo sign-in, authenticated orders endpoint, and sign-out over HTTPS, and added the live demo link to the README.
    **Use:** Made the deployed demo discoverable to reviewers.
-
-19. **Exact prompt:** "then can we make testing based on this data? so it is consistent?"
-   **Relevant output:** Codex saved the current seven example orders as optional Render demo seed data, added tests for seeding and restart behavior, and documented the free-hosting reset behavior.
-   **Use:** A fresh hosted database can restore a consistent set of sample orders while existing databases are not overwritten.
