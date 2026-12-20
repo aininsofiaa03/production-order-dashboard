@@ -42,8 +42,15 @@ Invalid inputs return HTTP 400, an unknown order returns 404, and unexpected ser
 
 The Vue 3 single-page application uses Pinia to hold order data and request state. It calls an Express REST API, which validates inputs and reads/writes SQLite through Node's built-in SQLite driver. A production build is served by the same Node process:
 
-```text
-Browser (Vue + Pinia) --> Express REST API --> SQLite file
+```mermaid
+flowchart LR
+    User[Manufacturing manager] --> Browser
+    subgraph Browser[Browser]
+        UI[Vue 3 dashboard] --> Store[Pinia state]
+    end
+    Store <-->|HTTP requests and responses| API[Node.js and Express API]
+    API <-->|Read and write orders| DB[(SQLite database)]
+    API -.->|Serves the built frontend| Browser
 ```
 
 Vue and Pinia keep the view and state management explicit. Express keeps the API small and familiar. SQLite makes local setup and persistence straightforward without an external server; the built-in driver avoids a native dependency. The schema and indexes are created in `server/db.js`. WAL mode improves read/write concurrency for a single-node prototype. No seeded or production data is required.
@@ -130,3 +137,7 @@ This project was created with assistance from OpenAI Codex in the conversation c
 18. **Prompt:** The user shared the live Render service status after following the deployment steps.
    **Relevant output:** Codex verified the public page, demo sign-in, authenticated orders endpoint, and sign-out over HTTPS, and added the live demo link to the README.
    **Use:** Made the deployed demo discoverable to reviewers.
+
+19. **Exact prompt:** "could you generate simple diagram for this part" (with a screenshot of the architecture section).
+   **Relevant output:** Codex added a Mermaid diagram showing the browser, Vue and Pinia, Express API, and SQLite database.
+   **Use:** Made the README architecture easier to understand.
