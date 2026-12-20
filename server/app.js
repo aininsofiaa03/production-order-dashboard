@@ -2,13 +2,9 @@ import express from 'express'
 import { resolve } from 'node:path'
 import session from 'express-session'
 import { randomBytes, timingSafeEqual, createHash } from 'node:crypto'
+import { validDate } from './validation.js'
 
 const statuses = ['Pending', 'In Progress', 'Completed']
-const validDate = value => {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const date = new Date(value + 'T00:00:00Z')
-  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value
-}
 const format = row => ({ id: row.id, productName: row.product_name, quantity: row.quantity, status: row.status, dueDate: row.due_date, createdAt: row.created_at })
 export function createApp(db, { serveClient = false, auth = true, sessionSecret = randomBytes(32).toString('hex'), username = 'manager', password = 'manager123', secureCookies = false } = {}) {
   const app = express()

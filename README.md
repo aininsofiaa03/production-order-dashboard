@@ -20,9 +20,11 @@ Run tests with `npm test`. Run `npm run build` to verify the production frontend
 
 ## API
 
-- `GET /api/orders?page=1&limit=10&status=Pending&dueDate=2027-01-10` ? paginated orders ordered by due date (ascending by default) then ID, plus pagination metadata and counts for all statuses. `status` and exact `dueDate` are optional; `sort` is `due_asc` or `due_desc`; `limit` is 1?100. The response has `orders`, `pagination`, and `counts` properties.
-- `POST /api/orders` ? JSON: `{ "productName": "Pump", "quantity": 10, "dueDate": "2027-01-10" }`. Creates a Pending order and returns it with HTTP 201.
-- `PATCH /api/orders/:id` ? JSON: `{ "status": "In Progress" }`. Returns the updated order. Allowed values are `Pending`, `In Progress`, and `Completed`.
+Order endpoints require the demo session. First send `POST /api/session` with JSON `{ "username": "manager", "password": "manager123" }` and include the returned session cookie in subsequent requests. `GET /api/session` reports the current session, and `DELETE /api/session` signs out.
+
+- `GET /api/orders?page=1&limit=10&status=Pending&dueDate=2027-01-10` - paginated orders ordered by due date (ascending by default) then ID, plus pagination metadata and counts for all statuses. `status` and exact `dueDate` are optional; `sort` is `due_asc` or `due_desc`; `limit` is 1-100. The response has `orders`, `pagination`, and `counts` properties.
+- `POST /api/orders` - JSON: `{ "productName": "Pump", "quantity": 10, "dueDate": "2027-01-10" }`. Creates a Pending order and returns it with HTTP 201.
+- `PATCH /api/orders/:id` - JSON: `{ "status": "In Progress" }`. Returns the updated order. Allowed values are `Pending`, `In Progress`, and `Completed`.
 
 Invalid inputs return HTTP 400, an unknown order returns 404, and unexpected server errors return 500. Error responses have an `error` string. Quantities are positive whole numbers up to one billion; product names are trimmed and limited to 120 characters; due dates are validated calendar dates in `YYYY-MM-DD` format.
 
@@ -38,7 +40,7 @@ Vue and Pinia keep the view and state management explicit. Express keeps the API
 
 ## Testing strategy
 
-The backend Vitest/Supertest suite exercises the API against a fresh in-memory SQLite database for each test. It covers creation and persistence, invalid names, quantities and dates, status updates, missing orders, filtering and pagination. These tests cover the HTTP contract and database integration without touching local data. The production build verifies that the frontend compiles; browser and accessibility end-to-end tests are useful next steps.
+Vitest unit tests cover calendar-date validation. The backend Vitest/Supertest integration suite exercises the API against a fresh in-memory SQLite database for each test. It covers creation and persistence, invalid names, quantities and dates, status updates, missing orders, filtering and pagination. These tests cover the HTTP contract and database integration without touching local data. The production build verifies that the frontend compiles; browser and accessibility end-to-end tests are useful next steps.
 
 ## Scaling and production improvements
 
@@ -49,7 +51,7 @@ Pagination limits data transferred and rendered; indexes support due-date orderi
 - The application has a shared demo account and server-side cookie session for local evaluation only. Credentials default to manager / manager123 and can be changed using `DEMO_USERNAME` and `DEMO_PASSWORD`. `SESSION_SECRET` sets the signing secret (otherwise a random secret is generated at each restart). Set `SECURE_COOKIES=true` when using HTTPS. Sessions are kept in server memory and are lost on restart. There is no per-user authorization, persistent session store, login rate limiting, full CSRF protection, audit trail, or tenant isolation. Do not expose this demo publicly without production identity management, HTTPS, a shared persistent session store, rate limiting, CSRF protection, and access controls.
 - Any listed status can be set through the API; the UI allows returning an in-progress order to Pending; completed orders show Done. Past due dates are accepted to support late orders.
 - Due dates are calendar dates, not timestamps. Relative due labels use the browser's local day.
-- Priority is a deterministic demo heuristic: 70 points decay exponentially with days until due and up to 30 points reflect quantity; it is clamped to 1?99. It is not a forecast or a substitute for capacity planning. Completed orders are scored the same way as other orders.
+- Priority is a deterministic demo heuristic: 70 points decay exponentially with days until due and up to 30 points reflect quantity; it is clamped to 1-99. It is not a forecast or a substitute for capacity planning. Completed orders are scored the same way as other orders.
 - The example image is a visual reference; the prototype starts with an empty database.
 
 ## Stakeholder explanation
@@ -60,12 +62,12 @@ This dashboard brings order details and progress into one place, reducing the ne
 
 This project was created with assistance from OpenAI Codex in the conversation containing this assessment. The following records the user prompts and relevant outputs used for this implementation; the reference image and the full assessment text were supplied as attachments.
 
-1. **Exact prompt:** ?could you help me with this task?? (with a screenshot of the recruitment email).
+1. **Exact prompt:** "could you help me with this task?" (with a screenshot of the recruitment email).
    **Relevant output:** Codex inspected the existing workspace, noted it was a Next.js booking project, and asked for the actual pre-task instructions after the link in the screenshot could not be accessed.
    **Use:** Established that the existing project was unrelated and requested the missing brief.
-2. **Exact prompt:** ?this is pre task link: https://aserious.sg.larksuite.com/wiki/W3GvwbDguiQxgOkHSYhlfwLpgko
+2. **Exact prompt:** "this is pre task link: https://aserious.sg.larksuite.com/wiki/W3GvwbDguiQxgOkHSYhlfwLpgko
 
-attached image is example provided? (with the full brief as pasted text and a dashboard reference image).
+attached image is example provided" (with the full brief as pasted text and a dashboard reference image).
    **Relevant output:** Codex read the supplied brief and produced the Vue/Pinia frontend, Express/SQLite API, tests, and documentation in this repository. Its implementation used paginated orders, validation, status updates, and a deterministic priority heuristic; see the source files and test suite for the relevant generated output.
    **Use:** The generated implementation and documentation form the initial submission. Review and validate the application and update this log to record any subsequent AI prompts, responses, and modifications before submitting.
 
@@ -119,3 +121,7 @@ attached image is example provided? (with the full brief as pasted text and a da
 15. **Exact prompt:** "yes, all work, but when i click Complete, it supposed to be Done right? like the example" (with screenshots).
    **Relevant output:** Codex updated the Actions column to show Done for completed orders.
    **Use:** Matched the example workflow.
+
+16. **Exact prompt:** "before we submit, could you check wether we already fullfill the criteria :" (followed by the assessment evaluation criteria and GitHub repository link).
+   **Relevant output:** Codex reviewed the code, tests, documentation and repository readiness; it corrected documentation and added focused date-validation unit tests.
+   **Use:** Addressed gaps identified before submission.
