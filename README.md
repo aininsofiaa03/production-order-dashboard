@@ -18,6 +18,12 @@ For development, run `npm run server` in one terminal and `npm run dev` in anoth
 
 Run tests with `npm test`. Run `npm run build` to verify the production frontend build.
 
+## Optional Render demo deployment
+
+This repository includes a `render.yaml` Blueprint for a free Render web service. The deployment builds the Vue app and runs the Express server with secure cookies behind Render's HTTPS proxy. Render generates a session secret; the shared demo account remains `manager` / `manager123`. This is a public demo account, so do not enter sensitive information.
+
+Render's free web service uses an ephemeral filesystem. SQLite orders and in-memory sessions are lost on redeploy, restart, or idle spin-down. The first request after inactivity can take time while the service wakes up. This is suitable only for an assessment demo; use persistent storage and production authentication for a real service. See [Render's free service documentation](https://render.com/docs/free).
+
 ## API
 
 Order endpoints require the demo session. First send `POST /api/session` with JSON `{ "username": "manager", "password": "manager123" }` and include the returned session cookie in subsequent requests. `GET /api/session` reports the current session, and `DELETE /api/session` signs out.
@@ -125,3 +131,7 @@ attached image is example provided" (with the full brief as pasted text and a da
 16. **Exact prompt:** "before we submit, could you check wether we already fullfill the criteria :" (followed by the assessment evaluation criteria and GitHub repository link).
    **Relevant output:** Codex reviewed the code, tests, documentation and repository readiness; it corrected documentation and added focused date-validation unit tests.
    **Use:** Addressed gaps identified before submission.
+
+17. **Exact prompts:** "okay, shall we deploy?" and "suugest which one  better for me"; the user then shared a Render onboarding screenshot.
+   **Relevant output:** Codex compared hosting options, described Render's free-tier storage limitation, and prepared HTTPS cookie settings, a Render Blueprint and a proxy-cookie test.
+   **Use:** Prepared the application for a temporary hosted demo.

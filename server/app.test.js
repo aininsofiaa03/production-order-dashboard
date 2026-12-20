@@ -59,4 +59,11 @@ describe('orders API', () => {
     expect((await agent.get('/api/orders')).status).toBe(401)
   })
 
+  it('sets secure cookies when HTTPS is terminated at a trusted proxy', async () => {
+    const app = createApp(db, { sessionSecret: 'test-only-secret', secureCookies: true })
+    const response = await request(app).post('/api/session').set('X-Forwarded-Proto', 'https').send({ username: 'manager', password: 'manager123' })
+    expect(response.status).toBe(200)
+    expect(response.headers['set-cookie'][0]).toMatch(/; Secure/i)
+  })
+
 })

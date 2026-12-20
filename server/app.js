@@ -8,6 +8,8 @@ const statuses = ['Pending', 'In Progress', 'Completed']
 const format = row => ({ id: row.id, productName: row.product_name, quantity: row.quantity, status: row.status, dueDate: row.due_date, createdAt: row.created_at })
 export function createApp(db, { serveClient = false, auth = true, sessionSecret = randomBytes(32).toString('hex'), username = 'manager', password = 'manager123', secureCookies = false } = {}) {
   const app = express()
+  // Render terminates HTTPS at its proxy; trust one proxy when secure cookies are enabled.
+  if (secureCookies) app.set('trust proxy', 1)
   app.use(express.json())
   if (auth) {
     app.use(session({ secret: sessionSecret, resave: false, saveUninitialized: false, cookie: { httpOnly: true, sameSite: 'lax', secure: secureCookies, maxAge: 8 * 60 * 60 * 1000 } }))
