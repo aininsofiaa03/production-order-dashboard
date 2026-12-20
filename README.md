@@ -4,7 +4,7 @@ A small production order management application for manufacturing teams. Create 
 
 ## Live demo
 
-[Open the live dashboard](https://production-order-dashboard-x0au.onrender.com/) and sign in with `manager` / `manager123`. This is a shared public demo: do not enter sensitive data. Free hosting may take a minute to wake up, and demo orders are erased when the service sleeps, restarts or redeploys.
+[Open the live dashboard](https://production-order-dashboard-x0au.onrender.com/) and sign in with `manager` / `manager123`. This is a shared public demo: do not enter sensitive data. Free hosting may take a minute to wake up, and changes to demo orders are erased when the service sleeps, restarts or redeploys; the seven sample orders are restored on a fresh database.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ Run tests with `npm test`. Run `npm run build` to verify the production frontend
 
 This repository includes a `render.yaml` Blueprint for a free Render web service. The deployment builds the Vue app and runs the Express server with secure cookies behind Render's HTTPS proxy. Render generates a session secret; the shared demo account remains `manager` / `manager123`. This is a public demo account, so do not enter sensitive information.
 
-Render's free web service uses an ephemeral filesystem. SQLite orders and in-memory sessions are lost on redeploy, restart, or idle spin-down. The first request after inactivity can take time while the service wakes up. This is suitable only for an assessment demo; use persistent storage and production authentication for a real service. See [Render's free service documentation](https://render.com/docs/free).
+Render's free web service uses an ephemeral filesystem. Changes to SQLite orders and in-memory sessions are lost on redeploy, restart, or idle spin-down. A fresh database is populated with seven sample orders from `server/demo-seed.js` (enabled on Render by `SEED_DEMO=true`). Local databases stay unchanged; seeding is off locally by default. The first request after inactivity can take time while the service wakes up. This is suitable only for an assessment demo; use persistent storage and production authentication for a real service. See [Render's free service documentation](https://render.com/docs/free).
 
 ## API
 
@@ -143,3 +143,7 @@ attached image is example provided" (with the full brief as pasted text and a da
 18. **Prompt:** The user shared the live Render service status after following the deployment steps.
    **Relevant output:** Codex verified the public page, demo sign-in, authenticated orders endpoint, and sign-out over HTTPS, and added the live demo link to the README.
    **Use:** Made the deployed demo discoverable to reviewers.
+
+19. **Exact prompt:** "then can we make testing based on this data? so it is consistent?"
+   **Relevant output:** Codex saved the current seven example orders as optional Render demo seed data, added tests for seeding and restart behavior, and documented the free-hosting reset behavior.
+   **Use:** A fresh hosted database can restore a consistent set of sample orders while existing databases are not overwritten.

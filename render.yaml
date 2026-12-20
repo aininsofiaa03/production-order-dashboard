@@ -10,5 +10,7 @@ services:
         value: 24.18.1
       - key: SESSION_SECRET
         generateValue: true
+      - key: SEED_DEMO
+        value: "true"
       - key: SECURE_COOKIES
         value: "true"
