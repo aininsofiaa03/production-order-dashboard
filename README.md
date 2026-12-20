@@ -2,6 +2,10 @@
 
 A small production order management application for manufacturing teams. Create orders, view them by status and due date, move them through Pending, In Progress and Completed, and choose a light or dark theme. A transparent, illustrative priority indicator highlights orders with nearer due dates and larger quantities; it is a heuristic, not an AI model.
 
+## Live demo
+
+[Open the live dashboard](https://production-order-dashboard-x0au.onrender.com/) and sign in with `manager` / `manager123`. This is a shared public demo: do not enter sensitive data. Free hosting may take a minute to wake up, and demo orders are erased when the service sleeps, restarts or redeploys.
+
 ## Run locally
 
 Requirements: Node.js 24 or later (the app uses the built-in `node:sqlite` module) and npm. Node may print an experimental SQLite warning.
@@ -135,3 +139,7 @@ attached image is example provided" (with the full brief as pasted text and a da
 17. **Exact prompts:** "okay, shall we deploy?" and "suugest which one  better for me"; the user then shared a Render onboarding screenshot.
    **Relevant output:** Codex compared hosting options, described Render's free-tier storage limitation, and prepared HTTPS cookie settings, a Render Blueprint and a proxy-cookie test.
    **Use:** Prepared the application for a temporary hosted demo.
+
+18. **Prompt:** The user shared the live Render service status after following the deployment steps.
+   **Relevant output:** Codex verified the public page, demo sign-in, authenticated orders endpoint, and sign-out over HTTPS, and added the live demo link to the README.
+   **Use:** Made the deployed demo discoverable to reviewers.
